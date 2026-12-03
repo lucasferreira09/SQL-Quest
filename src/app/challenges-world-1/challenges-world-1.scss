@@ -10,11 +10,6 @@
   justify-content: center;
 }
 
-
-// =====================================================
-// ÁREA DO JOGO
-// =====================================================
-
 .game-area {
   position: relative;
 
@@ -30,11 +25,6 @@
   flex-shrink: 0;
 }
 
-
-// =====================================================
-// IMAGEM DE FUNDO
-// =====================================================
-
 .map-background {
   position: absolute;
   inset: 0;
@@ -47,23 +37,12 @@
   object-fit: fill;
 }
 
-
-// =====================================================
-// CAMADA DOS ELEMENTOS
-// =====================================================
-
 .ui-layer {
   position: absolute;
   inset: 0;
 
   pointer-events: none;
 }
-
-
-// =====================================================
-// INFORMAÇÕES DO DESAFIO
-// Pergaminho superior esquerdo
-// =====================================================
 
 .challenge-screen.world-1 .challenge-info { 
   position: absolute;
@@ -115,9 +94,6 @@
 .challenge-info-content {
   position: absolute;
 
-  
-  // Espaço reservado para o Mestre Query
-  // que já está desenhado na imagem.
   left: 27%;
   right: 4%;
 
@@ -181,11 +157,6 @@
     17px
   );
 }
-
-// =====================================================
-// RECOMPENSAS
-// Painel superior direito
-// =====================================================
 
 .rewards {
   position: absolute;
@@ -275,12 +246,6 @@
     -1px -1px 0 #6f4618;
 }
 
-
-// =====================================================
-// PAINEL SQL
-// Pergaminho grande central
-// =====================================================
-
 .challenge-screen.world-1 .sql-panel {  
   position: absolute;
 
@@ -345,11 +310,6 @@
   height: 41%;
   
 }
-
-// =====================================================
-// TÍTULO CONSULTA SQL
-// Pequena placa escura no topo do pergaminho
-// =====================================================
 
 .sql-title {
   position: absolute;
@@ -418,11 +378,6 @@
   color: #ead9b3;
 }
 
-
-// =====================================================
-// ÁREA DA CONSULTA
-// =====================================================
-
 .query-area {
   position: absolute;
   left: 6%;
@@ -465,10 +420,6 @@
   background: rgba(70, 45, 20, 0.55);
   border-radius: 5px;
 }
-
-// =====================================================
-// BLOCOS SQL
-// =====================================================
 
 .query-block {
   position: relative;
@@ -545,10 +496,6 @@
 }
 
 
-// =====================================================
-// BOTÕES DO SQL
-// =====================================================
-
 .sql-actions {
   position: absolute;
 
@@ -596,10 +543,6 @@
   filter: brightness(1.12);
 }
 
-
-// =====================================================
-// BOTÃO LIMPAR
-// =====================================================
 
 // BOTÃO DICA
 .dica-button {
@@ -674,11 +617,6 @@
 
 }
 
-
-// =====================================================
-// BOTÃO LIMPAR
-// =====================================================
-
 .clear-button {
   background: linear-gradient(
     to bottom,
@@ -688,10 +626,6 @@
 }
 
 
-// =====================================================
-// BOTÃO EXECUTAR
-// =====================================================
-
 .execute-button {
   background: linear-gradient(
     to bottom,
@@ -700,11 +634,6 @@
   );
 }
 
-
-// =====================================================
-// PAINEL DE RESULTADO
-// Pergaminho vertical direito
-// =====================================================
 
 .challenge-screen.world-1 .result-panel {
 
@@ -772,10 +701,6 @@
 }
 
 
-// =====================================================
-// TÍTULO RESULTADO
-// =====================================================
-
 .result-title {
   position: absolute;
 
@@ -805,10 +730,6 @@
   color: #d71919;
   animation: overlay-appear 0.45s ease-out;
 }
-
-// =====================================================
-// CONTEÚDO DO RESULTADO
-// =====================================================
 
 .result-content {
 
@@ -920,10 +841,6 @@
   //background-color: #0ea1eaa2;
 }
 
-// =====================================================
-// TABELA
-// =====================================================
-
 .result-content table {
   width: 100%;
 
@@ -953,11 +870,6 @@
 }
 
 
-// =====================================================
-// SCROLLBAR RESULTADO
-// =====================================================
-
-
 .result-content::-webkit-scrollbar {
   width: 7px;
 }
@@ -972,10 +884,6 @@
   border-radius: 5px;
 }
 
-
-// =====================================================
-// BAÚ
-// =====================================================
 
 .challenge-screen.world-1 .query-chest {
   position: absolute;
@@ -1036,10 +944,6 @@
   pointer-events: auto;
   //background-color: #02f4f4c9;
 }
-
-// =====================================================
-// BLOCOS DISPONÍVEIS
-// =====================================================
 
 .available-blocks {
   position: absolute;

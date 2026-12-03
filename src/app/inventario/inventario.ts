@@ -11,9 +11,6 @@ import { AudioService } from '../services/audio';
 import { JogadorService } from '../service/jogador.service';
 import { Router } from '@angular/router';
 
-// =========================
-// INTERFACES
-// =========================
 
 export interface Categoria {
   id: string;
@@ -55,9 +52,6 @@ export interface DicasCompradas {
 })
 export class InventarioComponent implements OnInit, OnDestroy {
 
-  // =========================
-  // CATEGORIAS
-  // =========================
 
   categorias: Categoria[] = [
     { id: 'itens', nome: 'Itens' },
@@ -67,11 +61,6 @@ export class InventarioComponent implements OnInit, OnDestroy {
   ];
 
   categoriaSelecionada = 'itens';
-
-  // =========================
-  // DADOS
-  // =========================
-
   itens: ItemInventario[] = [];
   conquistas: ConquistaInventario[] = [];
   dicas: DicasCompradas[] = [];
@@ -80,19 +69,12 @@ export class InventarioComponent implements OnInit, OnDestroy {
   conquistaSelecionada: ConquistaInventario | null = null;
   dicaSelecionada: DicasCompradas | null = null;
 
-  // =========================
-  // PAGINAÇÃO
-  // =========================
 
   readonly porPagina = 20;
 
   paginaItens = 0;
   paginaConquistas = 0;
   paginaDicas = 0;
-
-  // =========================
-  // ESTADOS
-  // =========================
 
   carregando = false;
   carregandoInventario= true;
@@ -117,9 +99,6 @@ export class InventarioComponent implements OnInit, OnDestroy {
     this.audioService.sairInventario();
   }
 
-  // =========================
-  // SELECIONAR CATEGORIA
-  // =========================
 
   selecionarCategoria(categoria: string): void {
 
@@ -131,10 +110,6 @@ export class InventarioComponent implements OnInit, OnDestroy {
 
     this.carregarCategoria(categoria);
   }
-
-  // =========================
-  // CARREGAR CATEGORIA
-  // =========================
 
   carregarCategoria(categoria: string): void {
 
@@ -165,9 +140,6 @@ export class InventarioComponent implements OnInit, OnDestroy {
       return;
     }
 
-    // =========================
-    // ITENS
-    // =========================
 
     if (categoria === 'itens') {
 
@@ -177,7 +149,6 @@ export class InventarioComponent implements OnInit, OnDestroy {
 
           this.itens = dados;
 
-          // Seleciona o primeiro item da página
           this.itemSelecionado = this.itensPagina[0] ?? null;
 
           setTimeout(() => {
@@ -205,10 +176,6 @@ export class InventarioComponent implements OnInit, OnDestroy {
 
     }
 
-    // =========================
-    // CONQUISTAS
-    // =========================
-
     else if (categoria === 'conquistas') {
 
       this.inventarioService.listarConquistas(jogadorId).subscribe({
@@ -217,7 +184,6 @@ export class InventarioComponent implements OnInit, OnDestroy {
 
           this.conquistas = dados;
 
-          // Seleciona a primeira conquista da página
           this.conquistaSelecionada = this.conquistasPagina[0] ?? null;
 
           this.carregando = false;
@@ -242,10 +208,6 @@ export class InventarioComponent implements OnInit, OnDestroy {
 
     }
 
-    // =========================
-    // DICAS
-    // =========================
-
     else if (categoria === 'dicas') {
 
       this.inventarioService.listarDicas(jogadorId).subscribe({
@@ -254,7 +216,6 @@ export class InventarioComponent implements OnInit, OnDestroy {
 
           this.dicas = dados;
 
-          // Seleciona a primeira dica da página
           this.dicaSelecionada = this.dicasPagina[0] ?? null;
 
           this.carregando = false;
@@ -279,10 +240,6 @@ export class InventarioComponent implements OnInit, OnDestroy {
 
     }
 
-    // =========================
-    // OUTRAS CATEGORIAS
-    // =========================
-
     else {
 
       this.itens = [];
@@ -295,10 +252,6 @@ export class InventarioComponent implements OnInit, OnDestroy {
     }
   }
 
-  // =========================
-  // SELECIONAR ELEMENTOS
-  // =========================
-
   selecionarItem(item: ItemInventario): void {
     this.itemSelecionado = item;
   }
@@ -310,10 +263,6 @@ export class InventarioComponent implements OnInit, OnDestroy {
   selecionarDica(dica: DicasCompradas): void {
     this.dicaSelecionada = dica;
   }
-
-  // =========================
-  // PAGINAÇÃO DE ITENS
-  // =========================
 
   get itensPagina(): ItemInventario[] {
 
@@ -350,10 +299,6 @@ export class InventarioComponent implements OnInit, OnDestroy {
     }
   }
 
-  // =========================
-  // PAGINAÇÃO DE CONQUISTAS
-  // =========================
-
   get conquistasPagina(): ConquistaInventario[] {
 
     const inicio = this.paginaConquistas * this.porPagina;
@@ -388,10 +333,6 @@ export class InventarioComponent implements OnInit, OnDestroy {
       this.conquistaSelecionada = this.conquistasPagina[0] ?? null;
     }
   }
-
-  // =========================
-  // PAGINAÇÃO DE DICAS
-  // =========================
 
   get dicasPagina(): DicasCompradas[] {
 

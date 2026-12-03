@@ -241,7 +241,6 @@
   justify-content: flex-start;
   align-items: stretch;
 
-  //background-color: #39f3c7ac;
   gap: 2.5%;
   box-sizing: border-box;
 }
@@ -255,7 +254,6 @@
   padding-top: 5px;
   box-sizing: border-box;
 
-  //background-color: #e03f12d8;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -287,7 +285,6 @@
 }
 
 
-/* Painel da grade central */
 .grade-painel {
   position: absolute;
   left: 22.8%;
@@ -297,7 +294,6 @@
   box-sizing: border-box;
 }
 
-/* Grade com espaços uniformes */
 .grade-itens {
   width: 100%;
   height: 97%;
@@ -365,7 +361,6 @@
     filter 0.25s ease;
 }
 
-/* Brilho do item selecionado */
 .slot-item.selecionado .image-item {
   transform: scale(1.08);
   filter:
@@ -373,16 +368,13 @@
     drop-shadow(0 0 10px rgba(30, 100, 255, 0.7));
 }
 
-/* Efeito ao passar o mouse */
 .slot-item:hover .image-item {
   transform: scale(1.04);
 }
 
-/* Mantém o destaque da seleção */
 .slot-item.selecionado:hover .image-item {
   transform: scale(1.08);
 }
-
 
 .item-inicial {
   font-size: clamp(16px, 2vw, 32px);
@@ -397,7 +389,6 @@
   font-size: clamp(12px, 1vw, 18px);
 }
 
-/* Pergaminho à direita */
 .painel-detalhes {
   position: absolute;
   left: 69%;
@@ -409,14 +400,13 @@
   box-sizing: border-box;
   overflow-y: auto;
 
-  //background-color: #85f72ead;
   color: #53391f;
   scrollbar-color: unset;
   text-align: center;
    scrollbar-width: thin;
   scrollbar-color: transparent transparent;
 }
-/* Chrome, Edge e Safari */
+
 .painel-detalhes::-webkit-scrollbar {
   width: 8px;
 }
@@ -437,7 +427,6 @@
   margin: 0 0 12px;
   font-size: clamp(15px, 1.35vw, 24px);
   overflow-wrap: anywhere;
-  
 }
 
 .descricao {
@@ -450,7 +439,6 @@
 .divisor {
   height: 1px;
   margin: 20px 0;
-  //background: rgb(102 68 34 / 35%);
   background: #5B2B11;
 }
 
@@ -462,7 +450,6 @@
   margin: 16px 0;
   font-size: clamp(16px, 0.85vw, 15px);
   overflow-wrap: anywhere;
-  
   font-weight: bold;
 }
 
@@ -490,9 +477,6 @@
 }
 
 
-
-
-/* Ajustes para telas menores */
 @media (max-width: 700px) {
   .inventario-screen {
     min-height: 620px;
@@ -547,6 +531,4 @@
     right: 2%;
     gap: 5px;
   }
-
-  
 }

@@ -10,7 +10,7 @@ export interface ItemRecebido {
   IMAGEM?: string;
   QUANTIDADE?: number;
 
-  // Alternativas caso o backend retorne camelCase
+  // Caso o backend retorne camelCase
   itemId?: number;
   nome?: string;
   descricao?: string;
@@ -24,7 +24,7 @@ export interface ConquistaDesbloqueada {
   DESCRICAO?: string;
   IMAGEM?: string;
 
-  // Alternativas caso o backend retorne camelCase
+  // Caso o backend retorne camelCase
   conquistaId?: number;
   nome?: string;
   descricao?: string;

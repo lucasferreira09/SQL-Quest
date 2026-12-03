@@ -43,20 +43,13 @@ export class Recompensas implements OnChanges {
   }
 
   @Input() proximoDesafio = 0;
-  
-  // Dados recebidos do componente pai
   @Input() recompensas: Recompensa[] = [];
   @Input() conquistas: Conquista[] = [];
-
   @Input() ouroGanho = 0;
   @Input() xpGanho = 0;
-
   @Input() mensagem = '';
-  
-  // Evento para fechar o modal
   @Output() fechar = new EventEmitter<void>();
 
-  // Elementos selecionados
   recompensaSelecionada: Recompensa | null = null;
   conquistaSelecionada: Conquista | null = null;
 
@@ -66,7 +59,6 @@ export class Recompensas implements OnChanges {
 
     if (changes['recompensas'] || changes['conquistas']) {
 
-      // Prioriza selecionar o primeiro item
       if (this.recompensas.length > 0) {
         this.selecionarRecompensa(this.recompensas[0]);
 
@@ -100,7 +92,6 @@ export class Recompensas implements OnChanges {
   avancarDesafio(): void {
     this.fecharModal();
 
-    // Último desafio do capítulo 6
     if (this.proximoDesafio > 23) {
       this.router.navigate(['/mundos']);
       return;

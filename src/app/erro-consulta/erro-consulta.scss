@@ -26,16 +26,13 @@
   }
 }
 
-
-/* Tela principal: tem a mesma proporção da imagem do pergaminho */
-
 .tela-erro {
   position: relative;
 
-  /* proporção da imagem (largura / altura) */
+  // proporção da imagem
   aspect-ratio: 805 / 874;
 
-  /* cabe na tela sem cortar, mantendo a proporção */
+  // cabe na tela sem cortar, mantendo a proporção
   width: min(96vw, calc(96vh * 805 / 874));
   height: auto;
 
@@ -47,14 +44,11 @@
   animation: intro-appear 0.55s ease-out;
 }
 
-
-/* Área útil do papel (entre o brasão e o rolo de baixo) */
-
 .conteudo-pergaminho {
   position: absolute;
 
-  top: 21%;      /* abaixo do brasão e da faixa vermelha */
-  bottom: 15%;   /* acima do rolo inferior */
+  top: 21%;
+  bottom: 15%;
   left: 10%;
   right: 10%;
 
@@ -69,8 +63,6 @@
   gap: 2%;
 }
 
-
-/* Título */
 
 .erro-titulo {
   width: 100%;
@@ -104,9 +96,6 @@
   }
 }
 
-
-/* Scroll central */
-
 .scroll-conteudo {
   width: 100%;
 
@@ -129,9 +118,6 @@
   scrollbar-width: thin;
   scrollbar-color: #8b5429 transparent;
 }
-
-
-/* Seções */
 
 .secao-erro {
   position: relative;
@@ -182,8 +168,6 @@
 }
 
 
-/* Consulta SQL */
-
 .codigo-sql {
   width: 100%;
   max-height: 150px;
@@ -213,9 +197,6 @@
   }
 }
 
-
-/* Feedback */
-
 .feedback-conteudo {
   width: 100%;
 
@@ -242,8 +223,6 @@
 }
 
 
-/* Dicas */
-
 .secao-dicas {
   ul {
     width: 100%;
@@ -264,7 +243,6 @@
 }
 
 
-/* Botões */
 .erro-acoes {
   position: absolute;
   left: 0;
@@ -303,44 +281,12 @@
 
   &:active img {
     transform: scale(0.97);
-}
-
-/*
-.voltar-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  gap: 6px;
-
-  padding: 9px 11px;
-
-  background: linear-gradient(#70401f, #42210e);
-
-  border: 2px solid #c58a3a;
-  border-radius: 9px;
-
-  color: #fff0d4;
-
-  font-family: "Godofwar", Georgia, serif;
-  font-size: clamp(9px, 1vw, 13px);
-  font-weight: bold;
-
-  white-space: nowrap;
-  cursor: pointer;
-
-  &:hover {
-    filter: brightness(1.2);
   }
-}*/
 }
 
 .icone-casa {
   font-size: 20px;
 }
-
-
-/* Responsividade */
 
 @media (max-width: 600px) {
   .conteudo-pergaminho {

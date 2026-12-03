@@ -80,16 +80,12 @@ export class AudioService {
 
 
   entrarInventario(): void {
-
-    // Evita salvar novamente o estado caso o método seja chamado mais de uma vez.
     if (this.inventoryAudio.paused === false) {
       return;
     }
 
-    // Guarda o estado anterior da música do mundo.
     this.mundoEstavaTocando = !this.audio.paused;
 
-    // Pausa a música do mundo sem reiniciar.
     this.audio.pause();
 
     // Inicia a música do inventário.
@@ -103,10 +99,6 @@ export class AudioService {
       });
     }
   }
-
-  // =========================
-  // SAIR DO INVENTÁRIO
-  // =========================
 
   sairInventario(): void {
 
@@ -122,10 +114,6 @@ export class AudioService {
     this.mundoEstavaTocando = false;
   }
 
-  // =========================
-  // VOLUME
-  // =========================
-
   setVolume(volume: number): void {
 
     this.volume = Math.max(0, Math.min(1, volume));
@@ -135,10 +123,6 @@ export class AudioService {
       this.inventoryAudio.volume = this.volume;
     }
   }
-
-  // =========================
-  // MUDO
-  // =========================
 
   toggleMute(): void {
 
@@ -164,10 +148,6 @@ export class AudioService {
   getVolume(): number {
     return this.volume;
   }
-
-  // =========================
-  // EFEITOS SONOROS
-  // =========================
 
   playSfx(path: string): void {
 

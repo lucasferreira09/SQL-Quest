@@ -39,7 +39,7 @@ export class InventarioService {
   }
 
 
-  listarDicas(jogadorId: number): Observable<DicasCompradas[]> { // ADDED BY ME
+  listarDicas(jogadorId: number): Observable<DicasCompradas[]> {
 
     const params = new HttpParams()
       .set('jogadorId', jogadorId);

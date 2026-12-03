@@ -296,13 +296,10 @@
   align-items: center;
   justify-content: center;
 
-  //Escurece a Home atrás do pergaminho.
   background: rgba(0, 0, 0, 0.72);
 
-  //Leve desfoque no fundo.
   backdrop-filter: blur(3px);
 
-  //Espaçamento mínimo nas bordas.
   padding: 2vh 2vw;
 
   box-sizing: border-box;
@@ -326,16 +323,6 @@
 
   position: relative;
 
-  /*
-   * A imagem original possui proporção
-   * aproximadamente 2048 / 1365.
-   *
-   * O modal nunca ultrapassa:
-   *
-   * 92% da largura
-   * OU
-   * 88% da altura
-   */
   width: min(
     92vw,
     calc(88vh * (2048 / 1365))
@@ -366,11 +353,6 @@
   }
 }
 
-
-/* ================================================= */
-/* IMAGEM */
-/* ================================================= */
-
 .info-parchment {
 
   position: absolute;
@@ -389,18 +371,10 @@
   user-select: none;
 }
 
-/* ================================================= */
-/* TEXTO */
-/* ================================================= */
-
 .info-text {
 
   position: absolute;
 
-  /*
-   * A logo ocupa a parte superior.
-   * O texto começa abaixo dela.
-   */
   top: 33%;
 
   left: 17%;
@@ -429,9 +403,6 @@
 
   line-height: 1.5;
 
-  /*
-   * Scrollbar no Firefox.
-   */
   scrollbar-width: thin;
 
   scrollbar-color:
@@ -476,10 +447,6 @@
 
   max-width: 95%;
 }
-
-/* ================================================= */
-/* BOTÃO FECHAR */
-/* ================================================= */
 
 .info-close {
 
@@ -538,10 +505,6 @@
     drop-shadow(0 8px 10px rgba(0, 0, 0, 0.45));
 
 }
-
-/* ================================================= */
-/* MODAL DE LOGIN - PERGAMINHO */
-/* ================================================= */
 
 .login-overlay {
   position: fixed;

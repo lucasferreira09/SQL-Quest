@@ -60,11 +60,6 @@ export class CompraDicas implements OnInit {
     this.carregarDados();
   }
 
-
-  // =====================================================
-  // CARREGAR DICAS E SALDO
-  // =====================================================
-
   carregarDados(): void {
 
     this.carregando = true;
@@ -103,10 +98,6 @@ export class CompraDicas implements OnInit {
   }
 
 
-  // =====================================================
-  // IMAGEM DO NÍVEL
-  // =====================================================
-
   getImagemNivel(nivel: number): string {
 
     switch (nivel) {
@@ -126,11 +117,6 @@ export class CompraDicas implements OnInit {
     }
 
   }
-
-
-  // =====================================================
-  // COMPRAR DICA
-  // =====================================================
 
   comprarDica(dica: Dica): void {
 
@@ -189,11 +175,7 @@ export class CompraDicas implements OnInit {
     });
   }
 
-
-  // =====================================================
-  // FECHAR TELA
-  // =====================================================
-
+  
   fecharTela(): void {
 
     this.fechar.emit();

@@ -17,7 +17,6 @@
 .game-area {
   position: relative;
 
-  // Proporção original da imagem
   aspect-ratio: 1672 / 941;
 
   width: min(
@@ -85,7 +84,6 @@
     width: 80px;
     height: 80px;
     object-fit: contain;
-
   }
 }
 
@@ -107,12 +105,6 @@
   pointer-events: none;
 }
 
-
-// =====================================================
-// INFORMAÇÕES DO DESAFIO
-// Pergaminho superior esquerdo
-// =====================================================
-
 .challenge-info {
   position: absolute;
 
@@ -129,7 +121,6 @@
 .challenge-info-content {
   position: absolute;
 
-  // Espaço reservado para o Mestre Query
   left: 28.5%;
   right: 4%;
 
@@ -137,7 +128,6 @@
   bottom: 12%;
 
   overflow: hidden;
-  //background-color: #d7191996;
 }
 
 
@@ -155,9 +145,7 @@
   );
 
   font-weight: bold;
-
   line-height: 1.1;
-
   text-shadow:
     1px 1px 0 rgba(255, 255, 255, 0.35);
 }
@@ -168,7 +156,6 @@
   margin-top: 1%;
 
   color: #403329;
-
   font-family: "Godofwar", sans-serif;
 
   font-size: clamp(
@@ -180,11 +167,6 @@
   line-height: 1.35;
 }
 
-
-// =====================================================
-// RECOMPENSAS
-// Painel superior direito
-// =====================================================
 .rewards {
   position: absolute;
 
@@ -195,13 +177,11 @@
   height: 16%;
 
   pointer-events: none;
-  //background-color: #04d14898;
 }
 
 .reward {
   position: absolute;
 
-  
   display: flex;
   align-items: center;
   justify-content: center;
@@ -210,14 +190,12 @@
 .gold-reward {
   left: 13%;
   top: 42%;
-
   width: 38%;
 }
 
 .xp-reward {
   right: 3%;
   top: 42%;
-
   width: 38%;
 }
 
@@ -232,17 +210,10 @@
   );
 
   font-weight: bold;
-
   text-shadow:
     2px 2px 2px #3b210b,
     -1px -1px 0 #6f4618;
 }
-
-
-// =====================================================
-// PAINEL TERMINAL
-// Pergaminho grande central
-// =====================================================
 
 .terminal-panel {
   position: absolute;
@@ -260,12 +231,6 @@
   min-width: 0;
   overflow: hidden;
 }
-
-
-// =====================================================
-// TÍTULO TERMINAL
-// Placa superior
-// =====================================================
 
 .terminal-title {
   position: absolute;
@@ -298,12 +263,6 @@
   text-shadow:
     2px 2px 2px #000;
 }
-
-
-// =====================================================
-// EDITOR SQL
-// Área escura do terminal
-// =====================================================
 
 .sql-editor {
   position: absolute;
@@ -357,29 +316,15 @@
 }
 
 
-// =====================================================
-// PLACEHOLDER DO EDITOR
-// =====================================================
-
 .sql-editor::placeholder {
   color: rgba(220, 220, 220, 0.35);
 
   font-style: italic;
 }
 
-
-// =====================================================
-// SELEÇÃO DE TEXTO
-// =====================================================
-
 .sql-editor::selection {
   background: rgba(255, 150, 40, 0.35);
 }
-
-
-// =====================================================
-// SCROLLBAR DO EDITOR
-// =====================================================
 
 .sql-editor::-webkit-scrollbar {
   width: 7px;
@@ -395,11 +340,6 @@
   border-radius: 5px;
 }
 
-
-// =====================================================
-// AÇÕES DO TERMINAL
-// =====================================================
-
 .terminal-actions {
   position: absolute;
 
@@ -413,14 +353,7 @@
   justify-content: flex-end;
 
   gap: 12px;
-
-  //background-color: #08baf09f;
 }
-
-
-// =====================================================
-// BOTÕES DO TERMINAL
-// =====================================================
 
 .terminal-actions button {
   padding: 4px 12px;
@@ -455,7 +388,6 @@
   filter: brightness(1.12);
 }
 
-// BOTÃO DICA
 .dica-button {
   display: flex;
   align-items: center;
@@ -536,12 +468,6 @@
   );
 }
 
-
-// =====================================================
-// PAINEL DE RESULTADO
-// Pergaminho vertical direito
-// =====================================================
-
 .result-panel {
   position: absolute;
 
@@ -553,11 +479,6 @@
   width: 21.5%;
   height: 60%;
 }
-
-
-// =====================================================
-// TÍTULO RESULTADO
-// =====================================================
 
 .result-title {
   position: absolute;
@@ -590,11 +511,6 @@
 
   animation: overlay-appear 0.45s ease-out;
 }
-
-
-// =====================================================
-// CONTEÚDO DO RESULTADO
-// =====================================================
 
 .result-content {
   position: absolute;
@@ -630,11 +546,6 @@
   animation: overlay-appear 0.45s ease-out;
 }
 
-
-// =====================================================
-// TABELA DE RESULTADOS
-// =====================================================
-
 .result-content table {
   width: 100%;
 
@@ -665,11 +576,6 @@
   white-space: nowrap;
 }
 
-
-// =====================================================
-// SCROLLBAR DO RESULTADO
-// =====================================================
-
 .result-content::-webkit-scrollbar {
   width: 7px;
 }
@@ -684,14 +590,12 @@
   border-radius: 5px;
 }
 
-
 .botao-desafios {
   position: absolute;
   right: 1%;
   bottom: auto;
   z-index: 100;
 }
-
 
 .voltar-desafio {
   display: flex;
@@ -736,5 +640,4 @@
   to {
     opacity: 1;
   }
-
 }

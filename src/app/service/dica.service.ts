@@ -26,7 +26,7 @@ export class DicaService {
     private jogadorService: JogadorService
   ) {}
 
-  // Obter ID do jogador atual
+  
   private obterJogadorId(): number {
     const jogadorId = this.jogadorService.obterId();
 
@@ -37,7 +37,6 @@ export class DicaService {
     return jogadorId;
   }
 
-  // Buscar dicas de um desafio
   listarDicas(desafioId: number): Observable<Dica[]> {
 
     const params = new HttpParams()
@@ -58,7 +57,6 @@ export class DicaService {
     );
   }
 
-  // Consultar saldo de ouro
   buscarSaldoJogador(): Observable<{ ouro: number }> {
 
     const params = new HttpParams()
@@ -70,7 +68,6 @@ export class DicaService {
     );
   }
 
-  // Comprar uma dica
   comprarDica(dicaId: number): Observable<any> {
 
     const jogadorId = this.obterJogadorId();

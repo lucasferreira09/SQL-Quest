@@ -271,10 +271,7 @@ export class ChallengesWorld1 implements OnInit {
         },
 
         error: (erro) => {
-          console.error(
-            'Erro ao executar SQL:',
-            erro
-          );
+          console.error('Erro ao executar SQL:', erro);
         }
 
       });
@@ -486,7 +483,7 @@ export class ChallengesWorld1 implements OnInit {
   }
 
   abrirErroConsulta(sql: string): void {
-    console.error("ABrindo erro consulta");
+    console.error("ABbrindo erro consulta");
     this.consultaComErro = sql;
     this.erroConsultaSound();
     this.mostrarErroConsulta = true;
@@ -498,7 +495,6 @@ export class ChallengesWorld1 implements OnInit {
 
   voltarDesafios(): void {
     this.router.navigate(['/desafios/capitulo', this.mundoId]);
-
   }
 
   get iconSom(): string {

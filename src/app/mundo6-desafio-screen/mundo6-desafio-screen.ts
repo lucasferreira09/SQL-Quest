@@ -79,12 +79,9 @@ export class Mundo6DesafioScreen implements OnInit {
 
   carregando = false;
 
-  // Modal de dicas
   mostrarCompraDicas = false;
 
   dicas: any[] = [];
-
-  //ouroAtual = 0;
 
   carregandoDicas = false;
 
@@ -101,10 +98,6 @@ export class Mundo6DesafioScreen implements OnInit {
     private jogadorService: JogadorService,
     private cdr: ChangeDetectorRef
   ) {}
-
-  // =========================================
-  // INICIALIZAÇÃO
-  // =========================================
 
   ngOnInit(): void {
     this.route.paramMap.subscribe(params => {
@@ -247,9 +240,7 @@ export class Mundo6DesafioScreen implements OnInit {
       return;
     }
 
-    
     const sql = this.sqlQuery.trim();
-
     const jogadorId = this.jogadorService.obterId();
 
     if (jogadorId === null) {
@@ -311,7 +302,6 @@ export class Mundo6DesafioScreen implements OnInit {
     }
 
     const sql = this.sqlQuery.trim();
-
     const jogadorId = this.jogadorService.obterId();
 
     if (jogadorId === null) {
@@ -383,10 +373,6 @@ export class Mundo6DesafioScreen implements OnInit {
       });
 
   }
-  
-  // =========================================
-  // ANIMAÇÃO DE ERRO
-  // =========================================
 
   animarErroResultado(): void {
 

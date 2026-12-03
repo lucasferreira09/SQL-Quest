@@ -5,7 +5,6 @@
 
   <div class="game-area">
 
-    <!-- MAPA -->
     <img
       class="map-background"
       [src]="imagemFundo"
@@ -13,7 +12,6 @@
     />
 
     <div class="controles-inferiores">
-        <!-- SOM -->
       <div class="som" [ngClass]="'world-' + mundoId">
         <button
           class="som-button"
@@ -44,12 +42,7 @@
     </div>
     
 
-    <!-- INTERFACE -->
     <div class="ui-layer">
-
-      <!-- ========================================= -->
-      <!-- TÍTULOS DOS DESAFIOS -->
-      <!-- ========================================= -->
 
       <div class="challenge-list">
 
@@ -69,11 +62,6 @@
 
       </div>
 
-
-      <!-- ========================================= -->
-      <!-- BOTÃO COMEÇAR -->
-      <!-- ========================================= -->
-
       <button
         class="start-button"
         [ngClass]="'world-' + mundoId"
@@ -82,11 +70,6 @@
       >
         COMEÇAR
       </button>
-
-
-      <!-- ========================================= -->
-      <!-- PERGAMINHO -->
-      <!-- ========================================= -->
 
       <div
         class="challenge-info"

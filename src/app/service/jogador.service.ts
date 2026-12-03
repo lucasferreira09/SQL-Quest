@@ -17,7 +17,6 @@ export interface Jogador {
 })
 export class JogadorService {
 
-  //private readonly apiUrl = 'http://localhost:8080/api/jogadores';
   private readonly storageKey = 'sqlquest_jogador';
   private apiUrl = 'https://sql-quest-backend.onrender.com'
 

@@ -162,15 +162,10 @@ imagemFundo = this.imagensMundos[1];
     this.router.navigate(['/desafios', desafioId]);
   }
 
-  
-
   back(): void {
     window.history.back();
   }
 
-
-
-  
   carregarProgresso(): void {
 
     const jogadorId = this.jogadorService.obterId();

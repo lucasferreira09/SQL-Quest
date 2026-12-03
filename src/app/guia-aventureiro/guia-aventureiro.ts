@@ -49,12 +49,7 @@ export class GuiaAventureiro {
       id: 'inventario',
       nome: 'Inventário',
       imagem: 'assets/guia/inventario/menu-inventario.webp'
-    }/*,
-    {
-      id: 'controles',
-      nome: 'Controles',
-      imagem: 'assets/guia/controles/menu-controles.webp'
-    }*/
+    }
   ];
 
   selecionarSecao(id: string): void {

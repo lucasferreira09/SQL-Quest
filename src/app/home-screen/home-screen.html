@@ -58,15 +58,12 @@
 <div class="login-overlay" *ngIf="mostrarLogin">
 
   <div class="login-modal">
-
-    <!-- Imagem do pergaminho -->
     <img
       class="login-parchment"
       src="/assets/elementos/outros/pergaminho-login.webp"
       alt=""
     >
 
-    <!-- Conteúdo sobre o pergaminho -->
     <div class="login-content">
 
       <h2>Bem-vindo, aventureiro!</h2>
@@ -88,7 +85,6 @@
         {{ erroLogin }}
       </p>
 
-      <!-- Botão começar -->
       <button
         type="button"
         class="login-button"
@@ -102,7 +98,6 @@
         >
       </button>
 
-      <!-- Botão voltar -->
       <button
         type="button"
         class="login-button login-button-back"
@@ -127,10 +122,7 @@
 </div>
 
 
-  <!-- ================================================= -->
 <!-- MODAL DE INFORMAÇÕES -->
-<!-- ================================================= -->
-
 <div
   class="info-overlay"
   *ngIf="mostrarInfo"
@@ -138,15 +130,12 @@
 
   <div class="info-modal">
 
-    <!-- Pergaminho -->
     <img
       class="info-parchment"
       src="assets/info_home_pergaminho.webp"
       alt="Informações sobre o SQL Quest"
     >
 
-
-    <!-- Área do texto -->
     <div class="info-text">
 
       <p>
@@ -179,8 +168,6 @@
 
     </div>
 
-
-    <!-- Botão fechar -->
     <button
       class="info-close"
       (click)="fecharInfo()"
