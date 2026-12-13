@@ -10,13 +10,41 @@
 
     <div class="top-actions">
 
-      <div class="action" (click)="abrirInfo()">
+      
+      <div class="sound-control">
+        <!-- Controle vertical de volume -->
+        <input
+          type="range"
+          class="volume-slider cursor-clique"
+          min="0"
+          max="1"
+          step="0.01"
+          [value]="(audioService.volume$ | async) ?? 0.5"
+          (input)="changeVolume($event)"
+          (click)="$event.stopPropagation()"
+          aria-label="Controle de volume"
+          title="Volume"
+          >
+        </div>
+
+        <!-- Ícone de som -->
+        <div class="action cursor-clique" (click)="toggleMusic()">
+          <img
+            class="action-icon som-icon"
+            [src]="iconSom"
+            [alt]="audioService.isPlaying() ? 'Som ligado' : 'Som desligado'"
+          >
+        </div>
+
+        
+
+      <div class="action cursor-clique" (click)="abrirInfo()">
         <img src="/assets/elementos/outros/about_button.webp"
           class="action-icon info-icon"
           alt="About"/>
       </div>
 
-      <div class="action" (click)="mostrarHelpModal()">
+      <div class="action cursor-clique" (click)="mostrarHelpModal()">
         <img src="/assets/elementos/outros/help_button.webp"
           class="action-icon help-icon"
           alt="Help"/>

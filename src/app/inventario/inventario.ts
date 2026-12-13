@@ -69,6 +69,14 @@ export class InventarioComponent implements OnInit, OnDestroy {
   conquistaSelecionada: ConquistaInventario | null = null;
   dicaSelecionada: DicasCompradas | null = null;
 
+  iconsSoundOnByMundo: Record<number, string> = {
+    1: '/assets/elementos/outros/sound-on.webp',
+  };
+
+  iconsSoundOffByMundo: Record<number, string> = {
+    1: '/assets/elementos/outros/sound-off.webp',
+  };
+ 
 
   readonly porPagina = 20;
 
@@ -90,7 +98,11 @@ export class InventarioComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
-    this.audioService.entrarInventario();
+    //this.audioService.entrarInventario();
+    if (this.audioService.isPlaying()) {
+      this.audioService.pause();
+      this.audioService.entrarInventario();
+    }
 
     this.carregarCategoria(this.categoriaSelecionada);
   }
@@ -319,7 +331,6 @@ export class InventarioComponent implements OnInit, OnDestroy {
     if (this.paginaConquistas > 0) {
 
       this.paginaConquistas--;
-
       this.conquistaSelecionada = this.conquistasPagina[0] ?? null;
     }
   }
@@ -329,7 +340,6 @@ export class InventarioComponent implements OnInit, OnDestroy {
     if (this.paginaConquistas < this.totalPaginasConquistas - 1) {
 
       this.paginaConquistas++;
-
       this.conquistaSelecionada = this.conquistasPagina[0] ?? null;
     }
   }
@@ -359,12 +369,24 @@ export class InventarioComponent implements OnInit, OnDestroy {
     }
   }
 
+  changeVolume(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const volume = Number(input.value);
+
+    this.audioService.setVolume(volume);
+
+    if (volume === 0 && !this.audioService.isMuted()) {
+      this.audioService.toggleMute();
+    } else if (volume > 0 && this.audioService.isMuted()) {
+      this.audioService.toggleMute();
+    }
+  }
+
   proximaPaginaDicas(): void {
 
     if (this.paginaDicas < this.totalPaginasDicas - 1) {
 
       this.paginaDicas++;
-
       this.dicaSelecionada = this.dicasPagina[0] ?? null;
     }
   }
@@ -373,8 +395,11 @@ export class InventarioComponent implements OnInit, OnDestroy {
     this.audioService.alternarInventarioAudio();
   }
 
-  
   voltar(): void {
+    if (this.audioService.inventaisPlaying()) {
+      this.audioService.pause();
+      this.audioService.play();
+    }
     window.history.back();
   }
 
@@ -387,5 +412,16 @@ export class InventarioComponent implements OnInit, OnDestroy {
     } else if (tipo == "conquista") {
       img.src = '/assets/recompensas/conquistas/exemplo-conquista-image.webp';
     }
+  }
+
+  get iconSom(): string {
+    const somLigado =
+      this.audioService.inventaisPlaying() &&
+      !this.audioService.isMuted() &&
+      this.audioService.getVolume() > 0;
+
+    return somLigado
+      ? this.iconsSoundOnByMundo[1]
+      : this.iconsSoundOffByMundo[1];
   }
 }

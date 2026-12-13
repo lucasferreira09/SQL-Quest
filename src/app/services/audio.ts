@@ -1,5 +1,6 @@
 
 import { Injectable } from '@angular/core';
+import { BehaviorSubject } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -11,6 +12,9 @@ export class AudioService {
 
   private volume = 0.5;
   private muted = false;
+
+  private volumeSubject = new BehaviorSubject<number>(this.volume);
+  volume$ = this.volumeSubject.asObservable();
 
   // Guarda se a música do mundo estava tocando antes de entrar no inventário.
   private mundoEstavaTocando = false;
@@ -53,8 +57,6 @@ export class AudioService {
   pausarInventarioAudio(): void {
     this.inventoryAudio.pause();
   }
-
-  
 
   continuarInventarioAudio(): void {
     if (this.muted) {
@@ -115,8 +117,9 @@ export class AudioService {
   }
 
   setVolume(volume: number): void {
-
     this.volume = Math.max(0, Math.min(1, volume));
+
+    this.volumeSubject.next(this.volume);
 
     if (!this.muted) {
       this.audio.volume = this.volume;

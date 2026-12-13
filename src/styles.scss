@@ -21,3 +21,36 @@ app-root {
   font-weight: normal;
   font-style: normal;
 }
+
+/* Cursor personalizado nos elementos clicáveis */
+.cursor-clique,
+.cursor-clique * {
+  cursor: url('/assets/cursores/cursor-clique.png') 8 4, pointer !important;
+}
+
+/* Cursor padrão */
+body,
+app-root {
+  cursor: url('/assets/cursores/cursor-padrao.png') 0 0, auto;
+}
+
+/* Cursor para elementos clicáveis */
+button,
+a,
+[role="button"],
+[role="link"],
+input[type="button"],
+input[type="submit"],
+input[type="checkbox"],
+input[type="radio"],
+select,
+label,
+summary,
+[onclick],
+.clickable,
+.query-block,.cdk-drag,
+.cdk-drag *,
+.cdk-drop-list,
+.cdk-drop-list * {
+  cursor: url('/assets/cursores/cursor-clique.png') 8 4, pointer !important;
+}
