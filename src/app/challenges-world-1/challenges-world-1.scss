@@ -1142,9 +1142,10 @@
 
   background: transparent;
 
-  cursor: url('/assets/cursores/cursor-clique.png') 8 4, pointer !important;
   outline: none;
   margin-top: 10px;
+  
+  cursor: url('/assets/cursores/cursor-clique.png') 8 4, pointer !important;
 }
 
 /* Trilha da barra */
