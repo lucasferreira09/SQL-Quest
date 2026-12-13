@@ -57,8 +57,15 @@ export class GuiaAventureiro {
     this.secaoSelecionada = id;
   }
 
-  
   fecharGuia(): void {
+    if (this.fechando) return;
+  
+    this.fechando = true;
+    this.fechar.emit();
+  }
+  
+  /*
+  fecharGuia2(): void {
     if (this.fechando) return;
 
     this.audioService.playSfx("/assets/audio/body-impact.mp3");
@@ -71,4 +78,5 @@ export class GuiaAventureiro {
       this.fechar.emit();
     }, 400);
   }
+  */
 }

@@ -12,6 +12,21 @@
     />
 
     <div class="controles-inferiores">
+      <div class="sound-control">
+        <!-- Controle vertical de volume -->
+        <input
+          type="range"
+          class="volume-slider cursor-clique"
+          min="0"
+          max="1"
+          step="0.01"
+          [value]="(audioService.volume$ | async) ?? 0.5"
+          (input)="changeVolume($event)"
+          (click)="$event.stopPropagation()"
+          aria-label="Controle de volume"
+          title="Volume"
+          >
+        </div>
       <div class="som" [ngClass]="'world-' + mundoId">
         <button
           class="som-button"
@@ -33,7 +48,7 @@
           title="Voltar para os mundos"
         >
           <img
-            src="/assets/elementos/outros/voltar-mundos.webp"
+            src="/assets/elementos/outros/back-button.webp"
             alt="Voltar para os mundos"
           >
         </button>

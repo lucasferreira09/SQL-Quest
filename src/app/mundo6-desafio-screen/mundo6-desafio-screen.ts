@@ -46,7 +46,7 @@ export class Mundo6DesafioScreen implements OnInit {
   mundoId!: number;
   proximoDesafio!: number;
   iconsSoundOnByMundo: Record<number, string> = {
-    6: '/assets/elementos/outros/mundo6-sound-on.webp',
+    6: '/assets/elementos/outros/sound-on.webp',
   };
 
   iconsSoundOffByMundo: Record<number, string> = {
@@ -90,6 +90,7 @@ export class Mundo6DesafioScreen implements OnInit {
   mensagemErroDica = '';
   mensagemRecompensa = '';
 
+  mostrarBotaoExecutar = false;
 
   constructor(
     private route: ActivatedRoute,
@@ -227,6 +228,8 @@ export class Mundo6DesafioScreen implements OnInit {
   
   
   previewResult(): void {
+    this.mostrarBotaoExecutar = false;
+
     if (!this.desafio) {
       return;
     }
@@ -264,11 +267,13 @@ export class Mundo6DesafioScreen implements OnInit {
             this.resultRows = resposta.resultado.linhas;
             this.cdr.detectChanges();
 
-            if (
-              this.resultColumns.length === 0 || this.resultRows.length === 0
-            ) {
+            if (this.resultColumns.length === 0 || this.resultRows.length === 0) {
               this.animarErroResultado();
             }
+            // Exibe o botão somente se houver um resultado válido
+            this.mostrarBotaoExecutar =
+              this.resultColumns.length > 0 &&
+              this.resultRows.length > 0;
           }
           
           this.carregando = false;
@@ -405,11 +410,14 @@ export class Mundo6DesafioScreen implements OnInit {
   }
 
   get iconSom(): string {
-    const mapa = this.audioService.isPlaying()
-      ? this.iconsSoundOnByMundo
-      : this.iconsSoundOffByMundo;
+    const somLigado =
+      this.audioService.isPlaying() &&
+      !this.audioService.isMuted() &&
+      this.audioService.getVolume() > 0;
 
-    return mapa[this.mundoId] ?? mapa[1];   // fallback para o mundo 1
+    return somLigado
+      ? this.iconsSoundOnByMundo[6]
+      : this.iconsSoundOffByMundo[6];
   }
 
   toggleMusic(): void {
@@ -417,6 +425,19 @@ export class Mundo6DesafioScreen implements OnInit {
       this.audioService.pause();
     } else {
       this.audioService.play();
+    }
+  }
+  
+  changeVolume(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const volume = Number(input.value);
+
+    this.audioService.setVolume(volume);
+
+    if (volume === 0 && !this.audioService.isMuted()) {
+      this.audioService.toggleMute();
+    } else if (volume > 0 && this.audioService.isMuted()) {
+      this.audioService.toggleMute();
     }
   }
 

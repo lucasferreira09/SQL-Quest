@@ -18,7 +18,7 @@ export interface Dica {
 })
 export class DicaService {
 
-  //private apiUrl = 'http://localhost:8080/api/dicas';
+  // private apiUrl = 'http://localhost:8080';
   private apiUrl = 'https://sql-quest-backend.onrender.com'
 
   constructor(

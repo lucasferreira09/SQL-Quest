@@ -38,12 +38,12 @@ export class MundoDesafios implements OnInit {
 
   
   iconsSoundOnByMundo: Record<number, string> = {
-    1: '/assets/elementos/outros/mundo1-sound-on.webp',
-    2: '/assets/elementos/outros/mundo1-sound-on.webp',
-    3: '/assets/elementos/outros/mundo3-sound-on.webp',
-    4: '/assets/elementos/outros/mundo4-sound-on.webp',
-    5: '/assets/elementos/outros/mundo5-sound-on.webp',
-    6: '/assets/elementos/outros/mundo6-sound-on.webp',
+    1: '/assets/elementos/outros/sound-on.webp',
+    2: '/assets/elementos/outros/sound-on.webp',
+    3: '/assets/elementos/outros/sound-on.webp',
+    4: '/assets/elementos/outros/sound-on.webp',
+    5: '/assets/elementos/outros/sound-on.webp',
+    6: '/assets/elementos/outros/sound-on.webp',
   };
 
   iconsSoundOffByMundo: Record<number, string> = {
@@ -206,12 +206,27 @@ imagemFundo = this.imagensMundos[1];
     }
   }
 
-  get iconSom(): string {
-    const mapa = this.audioService.isPlaying()
-      ? this.iconsSoundOnByMundo
-      : this.iconsSoundOffByMundo;
+  changeVolume(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const volume = Number(input.value);
 
-    return mapa[this.mundoId] ?? mapa[1];   // fallback para o mundo 1
+    this.audioService.setVolume(volume);
+
+    if (volume === 0 && !this.audioService.isMuted()) {
+      this.audioService.toggleMute();
+    } else if (volume > 0 && this.audioService.isMuted()) {
+      this.audioService.toggleMute();
+    }
   }
 
+  get iconSom(): string {
+    const somLigado =
+      this.audioService.isPlaying() &&
+      !this.audioService.isMuted() &&
+      this.audioService.getVolume() > 0;
+
+    return somLigado
+      ? this.iconsSoundOnByMundo[1]
+      : this.iconsSoundOffByMundo[1];
+  }
 }

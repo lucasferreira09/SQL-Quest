@@ -95,7 +95,7 @@ export interface Capitulo {
 @Injectable({providedIn: 'root'})
 export class DesafioService {
 
-  //private apiUrl = 'http://localhost:8080/api';
+  // private apiUrl = 'http://localhost:8080';
   private apiUrl = 'https://sql-quest-backend.onrender.com'
 
   constructor(private http: HttpClient) {}
@@ -143,6 +143,12 @@ export class DesafioService {
 
     return this.http.get<BlocoDesafio[]>(
       `${this.apiUrl}/api/desafios/${desafioId}/blocos`
+    );
+  }
+
+  contarDesafiosConcluidos(jogadorId: number) {
+    return this.http.get<number>(
+      `${this.apiUrl}/api/progresso/${jogadorId}/quantidade`
     );
   }
 }

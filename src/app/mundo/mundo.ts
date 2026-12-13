@@ -22,9 +22,19 @@ export class Mundo implements OnInit {
   capituloHover: Capitulo | null = null;
   carregandoCapitulos = true;
   erroCarregamento = false;
-
   mostrarIntroducao = false;
 
+  desafiosConcluidos = 0;
+  totalDesafios = 23;
+  porcentagemProgresso = 0;
+
+  iconsSoundOnByMundo: Record<number, string> = {
+    1: '/assets/elementos/outros/sound-on.webp',
+  };
+
+  iconsSoundOffByMundo: Record<number, string> = {
+    1: '/assets/elementos/outros/sound-off.webp',
+  };
 
   progress = 0;
 
@@ -36,8 +46,8 @@ export class Mundo implements OnInit {
   ) {}
 
   ngOnInit(): void {
-
     this.carregarCapitulos();
+    this.carregarProgresso();
   }
 
   carregarDesafioPorCapitulo() {
@@ -144,5 +154,98 @@ export class Mundo implements OnInit {
     } else {
       this.audioService.play();
     }
+  }
+
+  changeVolume(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const volume = Number(input.value);
+
+    this.audioService.setVolume(volume);
+
+    if (volume === 0 && !this.audioService.isMuted()) {
+      this.audioService.toggleMute();
+    } else if (volume > 0 && this.audioService.isMuted()) {
+      this.audioService.toggleMute();
+    }
+  }
+
+
+  get iconSom(): string {
+    const somLigado =
+      this.audioService.isPlaying() &&
+      !this.audioService.isMuted() &&
+      this.audioService.getVolume() > 0;
+
+    return somLigado
+      ? this.iconsSoundOnByMundo[1]
+      : this.iconsSoundOffByMundo[1];
+  }
+
+  carregarProgresso(): void {
+
+    const jogadorId = this.obterJogadorId();
+
+    if (!jogadorId) {
+      console.error('ID do jogador não encontrado no localStorage.');
+      return;
+    }
+
+    this.desafioService.contarDesafiosConcluidos(jogadorId)
+      .subscribe({
+
+        next: (quantidade) => {
+
+          this.desafiosConcluidos = quantidade;
+
+          this.porcentagemProgresso = Math.min(
+            100,
+            Math.round((quantidade / this.totalDesafios) * 100)
+          );
+
+          this.cdr.detectChanges();
+        },
+
+        error: (erro) => {
+          console.error('Erro ao carregar progresso:', erro);
+        }
+
+      });
+  }
+  
+
+
+  private obterJogadorId(): number | null {
+
+    try {
+
+      // Procura o objeto do jogador no localStorage.
+      for (let i = 0; i < localStorage.length; i++) {
+
+        const chave = localStorage.key(i);
+
+        if (!chave) continue;
+
+        const valor = localStorage.getItem(chave);
+
+        if (!valor) continue;
+
+        const jogador = JSON.parse(valor);
+
+        if (
+          jogador &&
+          typeof jogador === 'object' &&
+          typeof jogador.id === 'number' &&
+          typeof jogador.nome === 'string' &&
+          typeof jogador.nivel === 'number'
+        ) {
+          return jogador.id;
+        }
+      }
+
+    } catch (erro) {
+      console.error('Erro ao recuperar jogador:', erro);
+    }
+
+    return null;
   }
 }

@@ -170,14 +170,14 @@
 }
 
 .back-button:hover {
-  transform: translateX(-4px);
+  transform: translateX(-8px);
 }
 
 .top-actions {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 12px;
+  //gap: 12px;
   margin-left: auto;
   z-index: 2001;
 }
@@ -207,6 +207,110 @@
     drop-shadow(0 0 20px rgba(15, 0, 3, 0.35))
     drop-shadow(0 8px 10px rgba(0, 0, 0, 0.25));
 }
+
+
+/* =========================
+   CONTROLE DE SOM E VOLUME
+========================= */
+
+.sound-control {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Barra vertical de volume */
+.volume-slider {
+  appearance: none;
+  -webkit-appearance: none;
+
+  writing-mode: vertical-lr;
+  direction: rtl;
+
+  width: 12px;
+  height: 85px;
+
+  margin-right: 2px;
+  padding: 0;
+
+  
+  background: transparent;
+
+  cursor: url('/assets/cursores/cursor-clique.png') 8 4, pointer !important;
+  outline: none;
+  margin-top: 10px;
+}
+
+/* Trilha da barra */
+.volume-slider::-webkit-slider-runnable-track {
+  width: 7px;
+  height: 100%;
+  
+  background: rgba(0, 0, 0, 0.65);
+
+  border: 1px solid rgba(235, 150, 53, 0.8);
+  border-radius: 10px;
+
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.7);
+}
+
+/* Marcador da barra */
+.volume-slider::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+
+  width: 16px;
+  height: 16px;
+
+  margin-left: -5px;
+  background: #EB9635;
+
+  border: 2px solid #5a3015;
+  border-radius: 50%;
+
+  box-shadow: 0 0 6px rgba(235, 150, 53, 0.8);
+
+  cursor: url('/assets/cursores/cursor-clique.png') 8 4, pointer !important;
+}
+
+/* Firefox */
+.volume-slider::-moz-range-track {
+  width: 5px;
+
+  background: rgba(0, 0, 0, 0.65);
+
+  border: 1px solid rgba(235, 150, 53, 0.8);
+  border-radius: 10px;
+}
+
+.volume-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+
+  background: #EB9635;
+
+  border: 2px solid #5a3015;
+  border-radius: 50%;
+
+  box-shadow: 0 0 6px rgba(235, 150, 53, 0.8);
+
+  cursor: url('/assets/cursores/cursor-clique.png') 8 4, pointer !important;
+}
+
+/* Efeito ao passar o mouse */
+.volume-slider:hover::-webkit-slider-thumb {
+  background: #ffc16b;
+  transform: scale(1.15);
+  
+  filter: brightness(1.12);
+}
+
+.volume-slider:hover::-moz-range-thumb {
+  background: #ffc16b;
+}
+
+
 .inventario {
   display: flex;
   align-items: center;
@@ -242,7 +346,7 @@
   object-fit: contain;
 }
 .som-button:hover {
-  transform: translateX(-8px);
+  transform: translateY(8px);
 }
 
 
@@ -294,7 +398,7 @@
 
 
 .inventario-button:hover {
-  transform: translateX(8px);
+  transform: translateY(8px);
 }
 
 .challenge-grid {
@@ -608,6 +712,131 @@
   }
 }
 
+
+/* =========================
+   PROGRESSO DO JOGADOR
+========================= */
+
+.progress-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  z-index: 2002;
+}
+
+/* Imagem do progresso */
+
+.progress-icon {
+  width: 95px;
+  height: 95px;
+
+  object-fit: contain;
+
+  filter:
+    drop-shadow(0 0 8px rgba(12, 0, 2, 0.7))
+    drop-shadow(0 5px 8px rgba(0, 0, 0, 0.35));
+
+  transition: transform 0.2s ease;
+}
+
+.progress-container:hover .progress-icon {
+  //transform: scale(1.08);
+  transform: translateY(8px);
+}
+
+/* Informações exibidas ao passar o mouse */
+
+.progress-tooltip {
+  position: absolute;
+
+  top: calc(100% - 5px);
+
+  width: 230px;
+
+  padding: 12px 15px;
+
+  background: rgba(25, 15, 10, 0.95);
+
+  border: 2px solid #b87935;
+  border-radius: 9px;
+
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.7),
+    0 0 8px rgba(235, 150, 53, 0.25);
+
+  opacity: 0;
+  visibility: hidden;
+
+  transform: translateY(-5px);
+
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    visibility 0.2s ease;
+
+  pointer-events: none;
+}
+
+.progress-container:hover .progress-tooltip {
+  opacity: 1;
+  visibility: visible;
+
+  transform: translateY(0);
+}
+
+/* Texto */
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 10px;
+
+  margin-bottom: 9px;
+
+  color: #ffe2a3;
+
+  font-family: 'Godofwar', sans-serif;
+  font-size: 13px;
+
+  text-shadow: 1px 2px 3px #000;
+}
+
+/* Fundo da barra */
+
+.progress-track {
+  width: 100%;
+  height: 12px;
+
+  overflow: hidden;
+
+  background: rgba(0, 0, 0, 0.8);
+
+  border: 1px solid #8b572b;
+  border-radius: 10px;
+}
+
+/* Preenchimento */
+
+.progress-fill {
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    #a65b19,
+    #f5b942,
+    #ffe49a
+  );
+
+  border-radius: 10px;
+
+  box-shadow: 0 0 7px rgba(255, 183, 61, 0.7);
+
+  transition: width 0.4s ease;
+}
 
 
 @media (max-width: 700px) {

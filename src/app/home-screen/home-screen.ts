@@ -17,7 +17,7 @@ export class HomeScreen implements OnInit {
 
   constructor(
     private router: Router,
-    private audioService: AudioService,
+    public audioService: AudioService,
     private jogadorService: JogadorService
   ) {}
 
@@ -36,7 +36,18 @@ export class HomeScreen implements OnInit {
   carregandoLogin = false;
   erroLogin = '';
 
+  iconsSoundOnByMundo: Record<number, string> = {
+    1: '/assets/elementos/outros/home-som-on.webp',
+  };
+
+  iconsSoundOffByMundo: Record<number, string> = {
+    1: '/assets/elementos/outros/home-som-off.webp',
+  };
+ 
   ngOnInit(): void {
+    this.musicVolume = this.audioService.getVolume();
+    this.musicMuted = this.audioService.isMuted();
+    
     this.checkIntroducao();
   }
 
@@ -57,7 +68,7 @@ export class HomeScreen implements OnInit {
     this.musicMuted = this.audioService.isMuted();
   }
 
-  changeVolume(event: Event): void {
+  changeVolume2(event: Event): void {
     const input = event.target as HTMLInputElement;
     const volume = Number(input.value);
 
@@ -65,11 +76,23 @@ export class HomeScreen implements OnInit {
     this.audioService.setVolume(volume);
   }
 
+  changeVolume(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const volume = Number(input.value);
+
+    this.audioService.setVolume(volume);
+
+    if (volume === 0 && !this.audioService.isMuted()) {
+      this.audioService.toggleMute();
+    } else if (volume > 0 && this.audioService.isMuted()) {
+      this.audioService.toggleMute();
+    }
+  }
+
   play(): void {
     const jogador = this.jogadorService.obterJogador();
 
     if (jogador) {
-      this.entrarTelaCheia();
       this.iniciarJogo();
       return;
     }
@@ -158,11 +181,6 @@ export class HomeScreen implements OnInit {
 
   fecharInfo(): void {
     this.mostrarInfo = false;
-    this.entrarTelaCheia();
-
-    if (!this.audioService.isPlaying()) {
-      this.audioService.play();
-    }
   }
 
   entrarTelaCheia(): void {
@@ -173,6 +191,12 @@ export class HomeScreen implements OnInit {
       elemento.requestFullscreen()
         .then(() => { console.log('Tela cheia ativada!'); })
         .catch((erro) => { console.error('Erro ao ativar tela cheia:', erro); });
+    }
+  }
+
+  playMusic(): void {
+    if (!this.audioService.isPlaying()) {
+      this.audioService.play();
     }
   }
 
@@ -188,8 +212,25 @@ export class HomeScreen implements OnInit {
   }
 
   fecharHelpModal(): void {
-    this.entrarTelaCheia();
     this.mostrarHelp = false;
   }
   
+  get iconSom2(): string {
+    const mapa = this.audioService.isPlaying()
+      ? this.iconsSoundOnByMundo
+      : this.iconsSoundOffByMundo;
+
+    return mapa[1] ?? mapa[1];   // fallback para o mundo 1
+  }
+
+  get iconSom(): string {
+    const somLigado =
+      this.audioService.isPlaying() &&
+      !this.audioService.isMuted() &&
+      this.audioService.getVolume() > 0;
+
+    return somLigado
+      ? this.iconsSoundOnByMundo[1]
+      : this.iconsSoundOffByMundo[1];
+  }
 }

@@ -66,6 +66,7 @@ export class ChallengesWorld1 implements OnInit {
   ouroAtual = 0;
 
   carregandoDicas = false;
+  mostrarBotaoExecutar = false;
 
   comprandoDicaId: number | null = null;
 
@@ -82,11 +83,11 @@ export class ChallengesWorld1 implements OnInit {
   };
 
   iconsSoundOnByMundo: Record<number, string> = {
-    1: '/assets/elementos/outros/mundo1-sound-on.webp',
-    2: '/assets/elementos/outros/mundo1-sound-on.webp',
-    3: '/assets/elementos/outros/mundo3-sound-on.webp',
-    4: '/assets/elementos/outros/mundo4-sound-on.webp',
-    5: '/assets/elementos/outros/mundo5-sound-on.webp',
+    1: '/assets/elementos/outros/sound-on.webp',
+    2: '/assets/elementos/outros/sound-on.webp',
+    3: '/assets/elementos/outros/sound-on.webp',
+    4: '/assets/elementos/outros/sound-on.webp',
+    5: '/assets/elementos/outros/sound-on.webp',
   };
 
   iconsSoundOffByMundo: Record<number, string> = {
@@ -121,6 +122,7 @@ export class ChallengesWorld1 implements OnInit {
       this.resultColumns = [];
       this.resultRows = [];
 
+      this.mostrarBotaoExecutar = false;
       this.carregandoMundo = true;
       this.carregarMundo();
     });
@@ -177,19 +179,20 @@ export class ChallengesWorld1 implements OnInit {
       });
   }
 
-    getMundoIdByDesafio(desafioId: number): Observable<number> {
-      return this.desafioService.buscarDesafio(desafioId).pipe(
-        map((desafio) => desafio.capituloId),
-        
-        catchError((erro) => {
-          console.error('Erro ao carregar desafio:', erro);
-          return throwError(() => erro);
-        })
-      )
-    }
+  getMundoIdByDesafio(desafioId: number): Observable<number> {
+    return this.desafioService.buscarDesafio(desafioId).pipe(
+      map((desafio) => desafio.capituloId),
+      
+      catchError((erro) => {
+        console.error('Erro ao carregar desafio:', erro);
+        return throwError(() => erro);
+      })
+    )
+  }
 
   addBlock(block: BlocoDesafio): void {
 
+    this.mostrarBotaoExecutar = false;
     const index = this.availableBlocks.findIndex(
       b => b.id === block.id
     );
@@ -201,6 +204,8 @@ export class ChallengesWorld1 implements OnInit {
     this.availableBlocks.splice(index, 1);
 
     this.queryBlocks.push(block);
+    
+    this.cdr.detectChanges();
   }
 
 
@@ -214,16 +219,21 @@ export class ChallengesWorld1 implements OnInit {
 
   clearQuery(): void {
 
+    this.mostrarBotaoExecutar = false;
     this.queryBlocks = [];
 
     this.availableBlocks = [
       ...this.blocosIniciais
     ];
+    
+    this.cdr.detectChanges();
   }
-
 
   
   previewResult(): void {
+    // Oculta o botão sempre que uma nova prévia for solicitada
+    this.mostrarBotaoExecutar = false;
+
     if (!this.desafio) {
       return;
     }
@@ -236,8 +246,8 @@ export class ChallengesWorld1 implements OnInit {
     }
 
     this.cdr.detectChanges();
-    const sql = this.montarQuery();
 
+    const sql = this.montarQuery();
     const jogadorId = this.jogadorService.obterId();
 
     if (jogadorId === null) {
@@ -253,18 +263,23 @@ export class ChallengesWorld1 implements OnInit {
         next: (resposta) => {
 
           if (resposta.resultado) {
-            if (resposta.resultado.colunas.length == 0 || resposta.resultado.linhas.length == 0) {
+
+            this.resultColumns = resposta.resultado.colunas;
+            this.resultRows = resposta.resultado.linhas;
+
+            // Exibe o botão somente se houver um resultado válido
+            this.mostrarBotaoExecutar =
+              this.resultColumns.length > 0 &&
+              this.resultRows.length > 0;
+
+            if (!this.mostrarBotaoExecutar) {
               this.animarErroResultado();
             }
-            this.cdr.detectChanges();
-          }
 
-          if (resposta.resultado) {
-            this.resultColumns = resposta.resultado.colunas;
-            this.cdr.detectChanges();
-
-            this.resultRows = resposta.resultado.linhas;
-            this.cdr.detectChanges();
+          } else {
+            this.resultColumns = [];
+            this.resultRows = [];
+            this.mostrarBotaoExecutar = false;
           }
 
           this.cdr.detectChanges();
@@ -272,10 +287,15 @@ export class ChallengesWorld1 implements OnInit {
 
         error: (erro) => {
           console.error('Erro ao executar SQL:', erro);
+
+          this.resultColumns = [];
+          this.resultRows = [];
+          this.mostrarBotaoExecutar = false;
+
+          this.cdr.detectChanges();
         }
 
       });
-
   }
 
   executeQuery(): void {
@@ -295,6 +315,7 @@ export class ChallengesWorld1 implements OnInit {
     this.cdr.detectChanges();
     const sql = this.montarQuery();
 
+    console.log("QUERY: " + sql);
     const jogadorId = this.jogadorService.obterId();
 
     if (jogadorId === null) {
@@ -361,8 +382,7 @@ export class ChallengesWorld1 implements OnInit {
 
       });
   }
-  
-  
+    
   abrirDica(): void {
     this.mostrarCompraDicas = true;
   }
@@ -412,6 +432,7 @@ export class ChallengesWorld1 implements OnInit {
 
   drop(event: CdkDragDrop<BlocoDesafio[]>): void {
 
+    this.mostrarBotaoExecutar = false;
     if (event.previousContainer === event.container) {
 
       moveItemInArray(
@@ -419,6 +440,7 @@ export class ChallengesWorld1 implements OnInit {
         event.previousIndex,
         event.currentIndex
       );
+      this.cdr.detectChanges();
 
     } else {
 
@@ -428,6 +450,7 @@ export class ChallengesWorld1 implements OnInit {
         event.previousIndex,
         event.currentIndex
       );
+      this.cdr.detectChanges();
     }
   }
 
@@ -498,11 +521,14 @@ export class ChallengesWorld1 implements OnInit {
   }
 
   get iconSom(): string {
-    const mapa = this.audioService.isPlaying()
-      ? this.iconsSoundOnByMundo
-      : this.iconsSoundOffByMundo;
+    const somLigado =
+      this.audioService.isPlaying() &&
+      !this.audioService.isMuted() &&
+      this.audioService.getVolume() > 0;
 
-    return mapa[this.mundoId] ?? mapa[1];   // fallback para o mundo 1
+    return somLigado
+      ? this.iconsSoundOnByMundo[1]
+      : this.iconsSoundOffByMundo[1];
   }
 
   toggleMusic(): void {
@@ -510,6 +536,19 @@ export class ChallengesWorld1 implements OnInit {
       this.audioService.pause();
     } else {
       this.audioService.play();
+    }
+  }
+
+  changeVolume(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const volume = Number(input.value);
+
+    this.audioService.setVolume(volume);
+
+    if (volume === 0 && !this.audioService.isMuted()) {
+      this.audioService.toggleMute();
+    } else if (volume > 0 && this.audioService.isMuted()) {
+      this.audioService.toggleMute();
     }
   }
 
