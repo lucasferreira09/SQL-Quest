@@ -95,8 +95,8 @@ export interface Capitulo {
 @Injectable({providedIn: 'root'})
 export class DesafioService {
 
-  private apiUrl = 'http://localhost:8080';
-  //private apiUrl = 'https://sql-quest-backend.onrender.com'
+  // private apiUrl = 'http://localhost:8080';
+  private apiUrl = 'https://sql-quest-backend.onrender.com'
 
   constructor(private http: HttpClient) {}
 
